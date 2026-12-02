@@ -1,0 +1,30 @@
+Package: seasonsv
+Type: Package
+Title: Two-Step Volatility-in-Mean Regressions with Seasonal Variance
+Version: 0.1.0
+Authors@R: c(
+    person("Jingye", "Qian", role = c("aut", "cre"), email = "100384773@alumnos.uc3m.es"),
+    person("Juan Miguel", "Marín", role = "aut"),
+    person("Helena", "Veiga", role = "aut"))
+Description: The two-step estimator of Qian, Marín and Veiga, "Seasons in the
+    noise: seasonal variance in two-step volatility-in-mean regressions"
+    (Algorithm 1). Step 1 fits a threshold stochastic volatility model with a
+    seasonal log-variance to monthly temperature anomalies in Stan; step 2
+    regresses an outcome on the posterior mean of the lagged volatility state,
+    tests the effect with Newey-West standard errors and fixed-b critical values,
+    and gives an interval that adds the uncertainty of the first step by
+    Rubin's rules. Also the standard model, the anomaly standardized by
+    calendar month, the filtered state (particle filter) and the slope of the
+    corrected state on the uncorrected one.
+License: file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports:
+    posterior,
+    stats,
+    tools
+Suggests:
+    cmdstanr,
+    testthat (>= 3.0.0)
+Additional_repositories: https://stan-dev.r-universe.dev
+Config/testthat/edition: 3
