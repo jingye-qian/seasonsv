@@ -61,7 +61,7 @@ h  <- hot_indicator(an$anomaly, an$month, 0.90)
 wf <- fit_weather(an$anomaly, an$month, h$d, seed = 1)
 tt <- 253:564                                             # outcome observed in 2000-2025
 y  <- 0.2 + rnorm(length(tt), sd = 0.5)                   # no effect of temperature volatility
-two_step(y, NULL, wf, tt, seed = 1)                       # the test does not reject
+two_step(y, NULL, wf, tt, seed = 1)                       # estimate, fixed-b test, interval
 ```
 
 ## Functions
@@ -73,7 +73,7 @@ two_step(y, NULL, wf, tt, seed = 1)                       # the test does not re
 | Second step: estimate, Newey–West test with fixed-*b* critical value, Rubin interval | `two_step()`, `fixedb_cv()` |
 | Standard model (no seasonal term, one intercept) | `fit_weather(..., seasonal = FALSE)`, `two_step(..., intercepts = "one")` |
 | Anomaly standardized by calendar month | `standardize_anomaly()` |
-| Filtered state, which uses only the months up to *t* − 1 | `filter_g()`, `two_step(..., regressor = "filtered")` |
+| Filtered state: the months up to *t* − 1, with the parameters and quantiles of the full-sample fit | `filter_g()`, `two_step(..., regressor = "filtered")` |
 | How much the correction matters: slope of the corrected state on the uncorrected one | `state_slope()` |
 
 With the objects of the example:
@@ -81,7 +81,7 @@ With the objects of the example:
 ```r
 ws <- fit_weather(an$anomaly, an$month, h$d, seasonal = FALSE, seed = 2)
 two_step(y, NULL, ws, tt, intercepts = "one", seed = 1)                       # standard model
-state_slope(wf, ws, y, NULL, tt)                                              # well below 1 here
+state_slope(wf, ws, y, NULL, tt)                                              # slope b
 two_step(y, NULL, wf, tt, seed = 1, regressor = "filtered", filter_seed = 2)  # filtered state
 ```
 
