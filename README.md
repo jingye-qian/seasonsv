@@ -88,3 +88,7 @@ The standard model of the paper is `fit_weather(..., seasonal = FALSE)` with `tw
 ## Check against the paper
 
 `inst/validation/validate_all_countries.R` reruns the estimator for the 24 countries of the paper with their data and seeds, and compares every number with the results of the replication package (doi:10.5281/zenodo.24719521): steps 1 to 6, the filtered state (Table S40) and the slope b; `validate_germany.R` does it for Germany only.
+
+## Licence
+
+MIT.

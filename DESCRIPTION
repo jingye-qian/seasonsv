@@ -16,7 +16,8 @@ Description: The two-step estimator of Qian, Marín and Veiga, "Seasons in the
     Rubin's rules. Also the standard model, the anomaly standardized by
     calendar month, the filtered state (particle filter) and the slope of the
     corrected state on the uncorrected one.
-License: file LICENSE
+License: MIT + file LICENSE
+URL: https://github.com/jingye-qian/seasonsv
 Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports:
