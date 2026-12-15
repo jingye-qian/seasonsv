@@ -24,10 +24,10 @@ food <- utils::read.csv(P("data", "prepared_data", "Food_2000_2025_24EU.csv"), s
 food$Date <- as.Date(food$Date)
 fao <- utils::read.csv(P("data", "monthly_data", "FAO_Food_Price_Index.csv"), stringsAsFactors = FALSE)
 fao$Date <- as.Date(fao$Date)
-lam <- utils::read.csv(P("results", "inflation_two_step", "two_step_v1", "lambda_results.csv"), stringsAsFactors = FALSE)
-coefs <- utils::read.csv(P("results", "inflation_two_step", "two_step_v1", "coefficients.csv"), stringsAsFactors = FALSE)
+lam <- utils::read.csv(P("results", "inflation_two_step", "main", "lambda_results.csv"), stringsAsFactors = FALSE)
+coefs <- utils::read.csv(P("results", "inflation_two_step", "main", "coefficients.csv"), stringsAsFactors = FALSE)
 lamf <- utils::read.csv(P("results", "filtered_g", "lambda_filtered.csv"), stringsAsFactors = FALSE)
-contam <- utils::read.csv(P("results", "figures_tables", "two_step_v1", "seasonal_contamination.csv"), stringsAsFactors = FALSE)
+contam <- utils::read.csv(P("results", "figures_tables", "main", "seasonal_contamination.csv"), stringsAsFactors = FALSE)
 countries <- unique(w$Country)                       # order of 04_weather_fit.R
 all_24 <- c("Austria", "Belgium", "Bulgaria", "Croatia", "Czechia", "Denmark", "Estonia", "Finland",
             "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia", "Lithuania",

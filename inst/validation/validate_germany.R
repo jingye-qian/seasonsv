@@ -61,8 +61,8 @@ controls <- cbind(beta_y = fd$Food_Inflation_Lag1, beta_a = a[prev], beta_a2 = a
 all_24 <- c("Austria", "Belgium", "Bulgaria", "Croatia", "Czechia", "Denmark", "Estonia", "Finland",
             "France", "Germany", "Greece", "Hungary", "Ireland", "Italy", "Latvia", "Lithuania",
             "Netherlands", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "Spain", "Sweden")
-lam <- utils::read.csv(P("results", "inflation_two_step", "two_step_v1", "lambda_results.csv"), stringsAsFactors = FALSE)
-coefs <- utils::read.csv(P("results", "inflation_two_step", "two_step_v1", "coefficients.csv"), stringsAsFactors = FALSE)
+lam <- utils::read.csv(P("results", "inflation_two_step", "main", "lambda_results.csv"), stringsAsFactors = FALSE)
+coefs <- utils::read.csv(P("results", "inflation_two_step", "main", "coefficients.csv"), stringsAsFactors = FALSE)
 specs <- list(list(name = "Seasonal + intercepts", fit = "seasonal", intercepts = "monthly", j = 1L),
               list(name = "Standard", fit = "nonseasonal", intercepts = "one", j = 5L))
 for (sp in specs) {
